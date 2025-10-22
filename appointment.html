@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Class | ZERØ Studio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="container">
+            <a href="mainpage.html" class="logo">ZERØ<span class="highlight">STUDIO</span></a>
+            <ul class="nav-links">
+                <li><a href="mainpage.html">Home</a></li>
+                <li><a href="schedule.html">Schedule</a></li>
+                <li><a href="coachespage.html">Coaches</a></li>
+                <li><a href="createaccount.html">Create Account</a></li>
+                <li><a href="appointment.html">Book Class</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="contactus.html">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+  
+    <section class="appointment">
+        <div class="container">
+            <h2>BOOK A CLASS</h2>
+            <p>Choose your preferred coach from our available instructors this week. Each coach has fixed class times as shown in our schedule.</p>
+            <form class="appointment-form" id="appointmentForm">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="coach">Select Coach</label>
+                    <select id="coach" name="coach" required>
+                        <option value="">Choose a coach</option>
+                        <!-- Coaches will be populated by JavaScript -->
+                    </select>
+                    <small class="form-help">Available coaches match our weekly schedule. <a href="schedule.html">View full schedule</a> for more details.</small>
+                </div>
+                <button type="submit" class="btn">Book Class</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    
+    <script src="firebase-config.js"></script>
+    <script src="email-config.js"></script>
+    <script src="coach-data.js"></script>
+    <script src="sidebar.js"></script>
+    <script src="scroll-animations.js"></script>
+    <script src="auth.js"></script>
+    <script src="storage.js"></script>
+    <script src="appointment.js"></script>
+    
+    <!-- Initialize Firebase and EmailJS when page loads -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.initializeFirebase) {
+                window.initializeFirebase();
+            }
+            if (window.initializeEmailJS) {
+                window.initializeEmailJS();
+            }
+        });
+    </script>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <a href="#" class="logo">ZERØ<span class="highlight">STUDIO</span></a>
+                    <p>Where zero means limitless potential. A space to learn, create, and express through dance.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>STUDIO</h4>
+                    <ul>
+                        <li><a href="aboutus.html">About Us</a></li>
+                        <li><a href="#">Instructors</a></li>
+                        <li><a href="#">Facilities</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>CLASSES</h4>
+                    <ul>
+                        <li><a href="schedule.html">Schedule</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Workshops</a></li>
+                        <li><a href="#">Private Lessons</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>LEGAL</h4>
+                    <ul>
+                        <li><a href="#">Terms</a></li>
+                        <li><a href="#">Privacy</a></li>
+                        <li><a href="#">Waiver</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 ZERØ Studio. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Terms</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

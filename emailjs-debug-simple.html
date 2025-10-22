@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmailJS Debug - Simple</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .result { margin: 10px 0; padding: 10px; border-radius: 4px; }
+        .success { background-color: #d4edda; color: #155724; }
+        .error { background-color: #f8d7da; color: #721c24; }
+        .info { background-color: #d1ecf1; color: #0c5460; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        pre { background-color: #f8f9fa; padding: 10px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h1>EmailJS Debug - Why Recipients Address is Empty</h1>
+    <div id="results"></div>
+    
+    <button onclick="testWithFixedEmail()">Test with Fixed Email</button>
+    <button onclick="testWithDynamicEmail()">Test with Dynamic Email</button>
+    
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    
+    <script src="email-config.js"></script>
+    
+    <script>
+        function addResult(message, type = 'info') {
+            const results = document.getElementById('results');
+            const div = document.createElement('div');
+            div.className = `result ${type}`;
+            div.innerHTML = message;
+            results.appendChild(div);
+        }
+        
+        function testWithFixedEmail() {
+            addResult('<h3>Testing with Fixed Email (Should Work)</h3>', 'info');
+            
+            // This should work because we're not relying on dynamic recipients
+            const templateParams = {
+                to_name: 'Test User',
+                class_type: 'Hip-Hop Fundamentals',
+                class_date: '2024-01-15',
+                class_time: '14:00',
+                booking_id: 'test_123',
+                studio_name: 'ZERØ Studio',
+                studio_email: 'info@zerostudio.com',
+                studio_phone: '+1 (555) 123-4567'
+            };
+            
+            addResult('Sending email with fixed recipient...', 'info');
+            addResult(`<pre>Parameters: ${JSON.stringify(templateParams, null, 2)}</pre>`, 'info');
+            
+            emailjs.send(
+                window.EmailConfig.serviceID,
+                window.EmailConfig.templateID,
+                templateParams,
+                window.EmailConfig.publicKey
+            )
+            .then(function(response) {
+                addResult('✅ SUCCESS: Email sent with fixed recipient!', 'success');
+                addResult(`<pre>Response: ${JSON.stringify(response, null, 2)}</pre>`, 'success');
+            })
+            .catch(function(error) {
+                addResult('❌ ERROR: ' + error.text, 'error');
+                addResult(`<pre>Error: ${JSON.stringify(error, null, 2)}</pre>`, 'error');
+            });
+        }
+        
+        function testWithDynamicEmail() {
+            addResult('<h3>Testing with Dynamic Email (This Will Fail)</h3>', 'info');
+            
+            // This will fail because your service isn't configured for dynamic recipients
+            const templateParams = {
+                to_name: 'Test User',
+                to_email: 'test@example.com', // This is the dynamic recipient
+                class_type: 'Hip-Hop Fundamentals',
+                class_date: '2024-01-15',
+                class_time: '14:00',
+                booking_id: 'test_123',
+                studio_name: 'ZERØ Studio',
+                studio_email: 'info@zerostudio.com',
+                studio_phone: '+1 (555) 123-4567'
+            };
+            
+            addResult('Sending email with dynamic recipient...', 'info');
+            addResult(`<pre>Parameters: ${JSON.stringify(templateParams, null, 2)}</pre>`, 'info');
+            
+            emailjs.send(
+                window.EmailConfig.serviceID,
+                window.EmailConfig.templateID,
+                templateParams,
+                window.EmailConfig.publicKey
+            )
+            .then(function(response) {
+                addResult('✅ SUCCESS: Email sent with dynamic recipient!', 'success');
+                addResult(`<pre>Response: ${JSON.stringify(response, null, 2)}</pre>`, 'success');
+            })
+            .catch(function(error) {
+                addResult('❌ ERROR: ' + error.text, 'error');
+                addResult(`<pre>Error: ${JSON.stringify(error, null, 2)}</pre>`, 'error');
+                
+                if (error.text.includes('recipients address is empty')) {
+                    addResult('<h4>🔍 Why This Happens:</h4>', 'info');
+                    addResult('Your EmailJS service is not configured to use dynamic recipients. The service doesn\'t know to use the <code>to_email</code> parameter as the recipient address.', 'info');
+                    addResult('<h4>🔧 How to Fix:</h4>', 'info');
+                    addResult('1. Go to EmailJS Dashboard → Email Services → Your Service<br>2. Find "To Email" or "Recipient" setting<br>3. Set it to: <code>{{to_email}}</code><br>4. Save the service', 'info');
+                }
+            });
+        }
+        
+        // Initialize EmailJS when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.initializeEmailJS) {
+                window.initializeEmailJS();
+                addResult('✅ EmailJS initialized', 'success');
+            } else {
+                addResult('❌ EmailJS not initialized', 'error');
+            }
+        });
+    </script>
+</body>
+</html>

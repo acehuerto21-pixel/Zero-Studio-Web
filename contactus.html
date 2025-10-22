@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | ZERØ STUDIO</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-bw">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="mainpage.html" class="logo">ZERØ<span class="highlight">STUDIO</span></a>
+            <ul class="nav-links">
+                <li><a href="mainpage.html">Home</a></li>
+                <li><a href="schedule.html">Schedule</a></li>
+                <li><a href="coachespage.html">Coaches</a></li>
+                <li><a href="createaccount.html">Create Account</a></li>
+                <li><a href="appointment.html">Book Class</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="contactus.html" class="active">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>GET IN <span class="highlight">TOUCH</span></h1>
+            <p>Have questions? Want to learn more? We'd love to hear from you!</p>
+        </div>
+    </section>
+
+    <!-- Contact Information Section -->
+    <section class="contact-info-section">
+        <div class="container">
+            <h2>Contact Information</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Visit Us</h3>
+                    <p><strong>Address:</strong><br>
+                    123 Dance Street<br>
+                    Makati City, Metro Manila<br>
+                    Philippines 1200</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Call Us</h3>
+                    <p><strong>Phone:</strong><br>
+                    +63 2 8123 4567<br>
+                    +63 917 123 4567</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">✉️</div>
+                    <h3>Email Us</h3>
+                    <p><strong>Email:</strong><br>
+                    info@zerostudio.ph<br>
+                    bookings@zerostudio.ph</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">⏰</div>
+                    <h3>Business Hours</h3>
+                    <p><strong>Monday - Friday:</strong><br>
+                    8:00 AM - 9:00 PM<br>
+                    <strong>Saturday - Sunday:</strong><br>
+                    9:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="contact-form-section">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-text">
+                    <h2>Send Us a Message</h2>
+                    <p>Fill out the form below and we'll get back to you as soon as possible. Whether you have questions about our classes, want to schedule a visit, or need assistance with booking, we're here to help!</p>
+                    <div class="contact-features">
+                        <div class="feature-item">
+                            <span class="feature-icon">⚡</span>
+                            <span>Quick Response (within 24 hours)</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">🎯</span>
+                            <span>Personalized Assistance</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">💬</span>
+                            <span>Multiple Contact Options</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-container">
+                    <form id="contact-form" class="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contact-name">Full Name *</label>
+                                <input type="text" id="contact-name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email">Email Address *</label>
+                                <input type="email" id="contact-email" name="email" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contact-phone">Phone Number</label>
+                                <input type="tel" id="contact-phone" name="phone">
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-subject">Subject *</label>
+                                <select id="contact-subject" name="subject" required>
+                                    <option value="">Select a subject</option>
+                                    <option value="general">General Inquiry</option>
+                                    <option value="classes">Class Information</option>
+                                    <option value="booking">Booking Assistance</option>
+                                    <option value="pricing">Pricing & Packages</option>
+                                    <option value="partnership">Partnership Opportunities</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message">Message *</label>
+                            <textarea id="contact-message" name="message" rows="6" placeholder="Tell us how we can help you..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="contact-newsletter" name="newsletter">
+                                <span class="checkmark"></span>
+                                Subscribe to our newsletter for updates and special offers
+                            </label>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location-section">
+        <div class="container">
+            <h2>Find Us</h2>
+            <div class="location-content">
+                <div class="location-info">
+                    <h3>Studio Location</h3>
+                    <p>We're conveniently located in the heart of Makati City, easily accessible by public transportation and with plenty of parking available.</p>
+                    <div class="location-details">
+                        <div class="detail-item">
+                            <span class="detail-icon">🚇</span>
+                            <div>
+                                <strong>Nearest MRT Station:</strong><br>
+                                Ayala Station (5-minute walk)
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">🚌</span>
+                            <div>
+                                <strong>Bus Routes:</strong><br>
+                                Routes 1, 3, and 5 stop nearby
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">🅿️</span>
+                            <div>
+                                <strong>Parking:</strong><br>
+                                Free parking available for students
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="location-map">
+                    <div class="map-search-container">
+                        <div class="search-box">
+                            <input type="text" id="map-search" placeholder="Search for dance studios, coffee shops, restaurants...">
+                            <button class="search-btn" onclick="searchNearbyPlaces()">Search</button>
+                        </div>
+                        <div id="search-results" class="search-results"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h3>What should I wear to my first class?</h3>
+                    <p>For your first class, wear comfortable, stretchy clothing that allows free movement. Dance shoes are recommended but not required for beginners.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Do I need to book classes in advance?</h3>
+                    <p>Yes, we recommend booking at least 24 hours in advance to secure your spot. Popular classes fill up quickly!</p>
+                </div>
+                <div class="faq-item">
+                    <h3>What is your cancellation policy?</h3>
+                    <p>You can cancel or reschedule up to 12 hours before your class without any penalty. Late cancellations may incur a small fee.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Do you offer trial classes?</h3>
+                    <p>Yes! We offer a free trial class for first-time students. Contact us to schedule your trial session.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>What age groups do you teach?</h3>
+                    <p>We welcome students from age 3 to adult, with classes specifically designed for different age groups and skill levels.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Can I pay per class or do I need a package?</h3>
+                    <p>We offer both options! You can pay per class or choose from our various package deals that offer better value.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Section -->
+    <section class="social-section">
+        <div class="container">
+            <h2>Connect With Us</h2>
+            <p>Follow us on social media for behind-the-scenes content, dance tips, and studio updates!</p>
+            <div class="social-grid">
+                <a href="#" class="social-card">
+                    <div class="social-icon">📘</div>
+                    <h3>Facebook</h3>
+                    <p>@ZERØStudioPH</p>
+                </a>
+                <a href="#" class="social-card">
+                    <div class="social-icon">📷</div>
+                    <h3>Instagram</h3>
+                    <p>@zerostudio.ph</p>
+                </a>
+                <a href="#" class="social-card">
+                    <div class="social-icon">🐦</div>
+                    <h3>Twitter</h3>
+                    <p>@ZERØStudioPH</p>
+                </a>
+                <a href="#" class="social-card">
+                    <div class="social-icon">📺</div>
+                    <h3>YouTube</h3>
+                    <p>ZERØ Studio</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <a href="#" class="logo">ZERØ<span class="highlight">STUDIO</span></a>
+                    <p>Where zero means limitless potential. A space to learn, create, and express through dance.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>STUDIO</h4>
+                    <ul>
+                        <li><a href="aboutus.html">About Us</a></li>
+                        <li><a href="coachespage.html">Instructors</a></li>
+                        <li><a href="#">Facilities</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>CLASSES</h4>
+                    <ul>
+                        <li><a href="schedule.html">Schedule</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Workshops</a></li>
+                        <li><a href="#">Private Lessons</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>LEGAL</h4>
+                    <ul>
+                        <li><a href="#">Terms</a></li>
+                        <li><a href="#">Privacy</a></li>
+                        <li><a href="#">Waiver</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 ZERØ Studio. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Terms</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Contact Form Handling
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const name = formData.get('name');
+            const email = formData.get('email');
+            const subject = formData.get('subject');
+            const message = formData.get('message');
+            
+            // Simple validation
+            if (!name || !email || !subject || !message) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            // Simulate form submission
+            alert('Thank you for your message! We\'ll get back to you within 24 hours.');
+            this.reset();
+        });
+
+        // SerpAPI Google Maps Search Integration
+        async function searchNearbyPlaces() {
+            const searchInput = document.getElementById('map-search').value.trim();
+            const resultsContainer = document.getElementById('search-results');
+            
+            if (!searchInput) {
+                alert('Please enter a search term');
+                return;
+            }
+            
+            // Show loading state
+            resultsContainer.innerHTML = '<div class="loading">Searching for nearby places...</div>';
+            
+            try {
+                // Using your SerpAPI endpoint - you'll need to add your API key
+                const apiKey = 'YOUR_SERPAPI_KEY'; // Replace with your actual API key
+                const searchQuery = encodeURIComponent(searchInput);
+                const location = 'Makati City, Metro Manila, Philippines'; // Your studio location
+                
+                const response = await fetch(`https://serpapi.com/search.json?engine=google_maps&q=${searchQuery}&ll=@14.5547,121.0244,14z&api_key=${apiKey}`);
+                
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                
+                const data = await response.json();
+                
+                if (data.local_results && data.local_results.length > 0) {
+                    displaySearchResults(data.local_results);
+                } else {
+                    resultsContainer.innerHTML = '<div class="no-results">No results found. Try a different search term.</div>';
+                }
+                
+            } catch (error) {
+                console.error('Error searching for places:', error);
+                resultsContainer.innerHTML = '<div class="error">Error searching for places. Please try again later.</div>';
+            }
+        }
+        
+        // Display search results
+        function displaySearchResults(results) {
+            const resultsContainer = document.getElementById('search-results');
+            
+            let resultsHTML = '<h4>Nearby Places Found:</h4>';
+            
+            results.forEach((place, index) => {
+                resultsHTML += `
+                    <div class="search-result-item">
+                        <span class="result-icon">📍</span>
+                        <div class="result-content">
+                            <h4>${place.title || 'Unknown Place'}</h4>
+                            <p class="result-type">${place.type || 'Business'}</p>
+                            <p class="result-details">
+                                ${place.address || 'Address not available'} 
+                                ${place.rating ? `<span class="rating">⭐ ${place.rating}</span>` : ''}
+                                ${place.distance ? `<span class="distance">${place.distance}</span>` : ''}
+                            </p>
+                        </div>
+                        <button class="view-on-map-btn" onclick="viewOnGoogleMaps('${place.title}', '${place.address}')">
+                            View on Map
+                        </button>
+                    </div>
+                `;
+            });
+            
+            resultsContainer.innerHTML = resultsHTML;
+        }
+        
+        // Open Google Maps with search results
+        function viewOnGoogleMaps(title, address) {
+            const searchQuery = encodeURIComponent(`${title} ${address}`);
+            const googleMapsUrl = `https://www.google.com/maps/search/${searchQuery}`;
+            window.open(googleMapsUrl, '_blank');
+        }
+        
+        // Enter key support for search
+        document.getElementById('map-search').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchNearbyPlaces();
+            }
+        });
+    </script>
+    <script src="sidebar.js"></script>
+    <script src="scroll-animations.js"></script>
+</body>
+</html>

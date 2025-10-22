@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Booking Data | ZERØ Studio</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .form-group { margin: 10px 0; }
+        label { display: block; margin-bottom: 5px; }
+        input, select { padding: 8px; width: 200px; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        .result { margin: 10px 0; padding: 10px; background-color: #f8f9fa; border-radius: 4px; }
+        pre { background-color: #e9ecef; padding: 10px; border-radius: 4px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>Test Booking Data Capture</h1>
+    
+    <form id="testForm">
+        <div class="form-group">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" value="Test User" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" value="test@example.com" required>
+        </div>
+        <div class="form-group">
+            <label for="class">Select Class:</label>
+            <select id="class" name="class" required>
+                <option value="">Choose a class</option>
+                <option value="hip-hop" selected>Hip-Hop Fundamentals</option>
+                <option value="contemporary">Contemporary Flow</option>
+                <option value="k-pop">K-Pop Choreography</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="date">Preferred Date:</label>
+            <input type="date" id="date" name="date" required>
+        </div>
+        <div class="form-group">
+            <label for="time">Preferred Time:</label>
+            <input type="time" id="time" name="time" value="14:00" required>
+        </div>
+        <button type="submit">Test Booking Data</button>
+    </form>
+    
+    <div id="results"></div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set default date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date').value = today;
+        });
+        
+        document.getElementById('testForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values (same as appointment.js)
+            var name = document.getElementById('name').value.trim();
+            var email = document.getElementById('email').value.trim();
+            var selectedClass = document.getElementById('class').value;
+            var date = document.getElementById('date').value;
+            var time = document.getElementById('time').value;
+            
+            // Create booking object (same as appointment.js)
+            var booking = {
+                id: 'bk_' + Date.now(),
+                name: name,
+                email: email,
+                classType: selectedClass,
+                date: date,
+                time: time,
+                createdAt: new Date().toISOString(),
+                userId: null
+            };
+            
+            // Display results
+            const results = document.getElementById('results');
+            results.innerHTML = `
+                <h3>Booking Data Captured:</h3>
+                <pre>${JSON.stringify(booking, null, 2)}</pre>
+                
+                <h3>Field Analysis:</h3>
+                <div class="result">
+                    <strong>Name:</strong> "${name}" (length: ${name.length})<br>
+                    <strong>Email:</strong> "${email}" (length: ${email.length})<br>
+                    <strong>Class:</strong> "${selectedClass}"<br>
+                    <strong>Date:</strong> "${date}"<br>
+                    <strong>Time:</strong> "${time}"<br>
+                </div>
+                
+                <h3>Email Field Check:</h3>
+                <div class="result">
+                    <strong>Email is empty:</strong> ${!email || email.trim() === ''}<br>
+                    <strong>Email type:</strong> ${typeof email}<br>
+                    <strong>Email valid:</strong> ${email.includes('@') && email.includes('.')}<br>
+                </div>
+            `;
+            
+            // Test email sending
+            if (window.sendBookingConfirmation) {
+                results.innerHTML += '<h3>Testing Email Send:</h3>';
+                window.sendBookingConfirmation(booking)
+                    .then((result) => {
+                        results.innerHTML += `<div class="result">✅ Email test result: ${JSON.stringify(result)}</div>`;
+                    })
+                    .catch((error) => {
+                        results.innerHTML += `<div class="result">❌ Email test error: ${error.message}</div>`;
+                    });
+            } else {
+                results.innerHTML += '<div class="result">⚠️ Email function not available</div>';
+            }
+        });
+    </script>
+    
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    
+    <!-- Load email config for testing -->
+    <script src="email-config.js"></script>
+    
+    <!-- Initialize EmailJS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.initializeEmailJS) {
+                window.initializeEmailJS();
+                console.log('EmailJS initialized for testing');
+            }
+        });
+    </script>
+</body>
+</html>

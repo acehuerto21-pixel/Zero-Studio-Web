@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule | ZERØ Studio</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Schedule Calendar Styles */
+        .schedule-calendar {
+            margin-top: 30px;
+        }
+        
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .day-card {
+            background: #1a1a1a;
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 4px solid #ff6b6b;
+            border: 1px solid #333;
+        }
+        
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #444;
+        }
+        
+        .day-header h3 {
+            margin: 0;
+            color: #ff6b6b;
+            font-size: 1.2rem;
+        }
+        
+        .class-count {
+            background: #ff6b6b;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .day-classes {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .class-card {
+            background: #2d2d2d;
+            border-radius: 8px;
+            padding: 15px;
+            border: 1px solid #444;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .class-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.15);
+        }
+        
+        .class-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .coach-profile {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ff6b6b;
+        }
+        
+        .class-title {
+            flex: 1;
+        }
+        
+        .class-title h4 {
+            margin: 0 0 4px 0;
+            color: #ffffff;
+            font-size: 1.1rem;
+        }
+        
+        .class-title .instructor {
+            margin: 0;
+            color: #ff6b6b;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .class-details {
+            margin-bottom: 15px;
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .detail-icon {
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .detail-text {
+            color: #cccccc;
+            font-size: 14px;
+        }
+        
+        .class-card .description {
+            font-style: italic;
+            color: #999;
+        }
+        
+        .book-class-btn {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .book-class-btn:hover {
+            background: #e55a5a;
+        }
+        
+        .no-classes {
+            color: #888;
+            font-style: italic;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .no-classes-message {
+            text-align: center;
+            padding: 60px 20px;
+            color: #cccccc;
+        }
+        
+        .no-classes-message h3 {
+            color: #ff6b6b;
+            margin-bottom: 10px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #cccccc;
+        }
+        
+        @media (max-width: 768px) {
+            .schedule-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .day-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body class="theme-bw">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="mainpage.html" class="logo">ZERØ<span class="highlight">STUDIO</span></a>
+            <ul class="nav-links">
+                <li><a href="mainpage.html">Home</a></li>
+                <li><a href="schedule.html">Schedule</a></li>
+                <li><a href="coachespage.html">Coaches</a></li>
+                <li><a href="createaccount.html">Create Account</a></li>
+                <li><a href="appointment.html">Book Class</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="contactus.html">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Schedule Header -->
+    <section class="schedule-hero">
+        <div class="container">
+            <h1>Schedule</h1>
+            <h2>Growing or Nothing</h2>
+        </div>
+    </section>
+
+    <!-- Location Selection -->
+    <section class="location-section">
+        <div class="container">
+            <h2>QUEZON CITY SCHEDULE</h2>
+            <p class="location-address">3/F, A&A Building, 37 Scout Borromeo St. Brgy South Triangle Quezon City</p>
+            <p class="timezone-info">All times are in Philippine Standard Time (PHT)</p>
+        </div>
+    </section>
+
+    <!-- Class Reminders -->
+    <section class="reminders-section">
+        <div class="container">
+            <h3>Class Reminders</h3>
+            <ul class="reminders-list">
+                <li>Students shall line up outside the studio 10 minutes before their class schedule. Email confirmation is required for pre-registered students.</li>
+                <li>Walk-ins are accepted but are subject to slot availability.</li>
+                <li>All class payments are non-transferable, non-cancellable and non-refundable. Check our FAQs page to read through or terms.</li>
+            </ul>
+            <a href="#" class="faq-link">See FAQs</a>
+        </div>
+    </section>
+
+    <!-- ZERØ BLĀCKØUT CARD -->
+    <section class="blackout-card-section">
+        <div class="container">
+            <h3>ZERØ BLĀCKØUT CARD</h3>
+            <p>For every 10 classes you take, you get 2 free classes.</p>
+            <a href="appointment.html" class="btn">Buy card</a>
+        </div>
+    </section>
+
+        <!-- Class Schedule Section -->
+    <section class="instructors-section">
+        <div class="container">
+                <h2>Weekly Class Schedule</h2>
+                <p class="section-subtitle">Check our weekly calendar to see available classes and book your spot!</p>
+                
+                <div class="schedule-calendar" id="scheduleCalendar">
+                    <!-- Classes will be populated from Firebase -->
+                    <div class="loading">Loading schedule...</div>
+                </div>
+        </div>
+    </section>
+
+
+    <!-- Studio Mission -->
+    <section class="studio-mission-section">
+        <div class="container">
+            <h2>A space for all art forms</h2>
+            <p>This is a space that believes that ZERO can either mean having nothing, or a starting point to become anything you want. Explore our dance classes, rentals, and dance services.</p>
+            
+            <!-- Social Links -->
+            <div class="social-links">
+                <a href="#" class="social-link">Facebook</a>
+                <a href="#" class="social-link">Instagram</a>
+                <a href="#" class="social-link">YouTube</a>
+                <a href="#" class="social-link">TikTok</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <a href="#" class="logo">ZERØ<span class="highlight">STUDIO</span></a>
+                    <p>Where zero means limitless potential. A space to learn, create, and express through dance.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>STUDIO</h4>
+                    <ul>
+                        <li><a href="aboutus.html">About Us</a></li>
+                        <li><a href="coachespage.html">Instructors</a></li>
+                        <li><a href="#">Facilities</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>CLASSES</h4>
+                    <ul>
+                        <li><a href="schedule.html">Schedule</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Workshops</a></li>
+                        <li><a href="#">Private Lessons</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>LEGAL</h4>
+                    <ul>
+                        <li><a href="#">Terms</a></li>
+                        <li><a href="#">Privacy</a></li>
+                        <li><a href="#">Waiver</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 ZERØ Studio. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Terms</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    
+    <script src="firebase-config.js"></script>
+    <script src="sidebar.js"></script>
+    <script src="scroll-animations.js"></script>
+    
+    <script>
+        // Schedule Calendar - Load classes from Firebase
+        class ScheduleCalendar {
+            constructor() {
+                this.classes = {};
+                this.init();
+            }
+            
+            init() {
+                this.loadClassesFromFirebase();
+            }
+            
+            loadClassesFromFirebase() {
+                // Check if Firebase is available
+                if (typeof firebase === 'undefined') {
+                    console.error('Firebase is not loaded');
+                    this.displaySchedule();
+                    return;
+                }
+                
+                try {
+                    const classesRef = firebase.database().ref('classes');
+                    
+                    classesRef.on('value', (snapshot) => {
+                        this.classes = snapshot.val() || {};
+                        this.displaySchedule();
+                    }, (error) => {
+                        console.error('Error loading classes:', error);
+                        this.displaySchedule();
+                    });
+                } catch (error) {
+                    console.error('Firebase error:', error);
+                    this.displaySchedule();
+                }
+            }
+            
+            displaySchedule() {
+                const container = document.getElementById('scheduleCalendar');
+                container.innerHTML = '';
+                
+                if (Object.keys(this.classes).length === 0) {
+                    container.innerHTML = `
+                        <div class="no-classes-message">
+                            <h3>No classes scheduled yet</h3>
+                            <p>Check back soon for our upcoming class schedule!</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                // Group classes by day
+                const classesByDay = this.groupClassesByDay();
+                
+                // Create schedule display
+                const scheduleGrid = document.createElement('div');
+                scheduleGrid.className = 'schedule-grid';
+                
+                const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+                
+                for (let day = 0; day < 7; day++) {
+                    const dayClasses = classesByDay[day] || [];
+                    const dayName = dayNames[day];
+                    
+                    const dayCard = document.createElement('div');
+                    dayCard.className = 'day-card';
+                    dayCard.innerHTML = `
+                        <div class="day-header">
+                            <h3>${dayName}</h3>
+                            <span class="class-count">${dayClasses.length} classes</span>
+                        </div>
+                        <div class="day-classes">
+                            ${dayClasses.length > 0 ? 
+                                dayClasses.map(cls => this.createClassCard(cls)).join('') : 
+                                '<p class="no-classes">No classes scheduled</p>'
+                            }
+                        </div>
+                    `;
+                    
+                    scheduleGrid.appendChild(dayCard);
+                }
+                
+                container.appendChild(scheduleGrid);
+            }
+            
+            groupClassesByDay() {
+                const classesByDay = {};
+                
+                Object.values(this.classes).forEach(classData => {
+                    const day = classData.day;
+                    if (!classesByDay[day]) {
+                        classesByDay[day] = [];
+                    }
+                    classesByDay[day].push(classData);
+                });
+                
+                // Sort classes by time for each day
+                Object.keys(classesByDay).forEach(day => {
+                    classesByDay[day].sort((a, b) => a.time.localeCompare(b.time));
+                });
+                
+                return classesByDay;
+            }
+            
+            createClassCard(classData) {
+                return `
+                    <div class="class-card">
+                        <div class="class-header">
+                            <img src="pictures/coach.jpg" alt="${classData.instructor}" class="coach-profile">
+                            <div class="class-title">
+                                <h4>${classData.class}</h4>
+                                <p class="instructor">${classData.instructor}</p>
+                            </div>
+                        </div>
+                        <div class="class-details">
+                            <div class="detail-item">
+                                <span class="detail-icon">🕐</span>
+                                <span class="detail-text">${classData.time}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">🎭</span>
+                                <span class="detail-text">${classData.type}</span>
+                                    </div>
+                            ${classData.description ? `
+                                <div class="detail-item">
+                                    <span class="detail-icon">📝</span>
+                                    <span class="detail-text">${classData.description}</span>
+                                </div>
+                            ` : ''}
+                        </div>
+                        <a href="appointment.html" class="book-class-btn">Book Class</a>
+                            </div>
+                        `;
+            }
+        }
+        
+        // Initialize schedule when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Wait a bit for Firebase SDK to load
+            setTimeout(() => {
+                if (window.initializeFirebase) {
+                    window.initializeFirebase().then(() => {
+                        console.log('Firebase initialized, starting ScheduleCalendar');
+                        new ScheduleCalendar();
+                    }).catch((error) => {
+                        console.error('Firebase initialization failed:', error);
+                        new ScheduleCalendar(); // Start anyway to show empty state
+                    });
+                } else {
+                    console.warn('Firebase initialization function not found');
+                    new ScheduleCalendar(); // Start anyway to show empty state
+                }
+            }, 100); // Small delay to ensure Firebase SDK is loaded
+        });
+    </script>
+</body>
+</html>

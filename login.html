@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | ZERØ Studio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="mainpage.html" class="logo">ZERØ<span class="highlight">STUDIO</span></a>
+            <ul class="nav-links">
+                <li><a href="mainpage.html">Home</a></li>
+                <li><a href="schedule.html">Schedule</a></li>
+                <li><a href="coachespage.html">Coaches</a></li>
+                <li><a href="createaccount.html">Create Account</a></li>
+                <li><a href="appointment.html">Book Class</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="contactus.html">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="appointment">
+        <div class="container">
+            <h2>LOG IN TO YOUR ACCOUNT</h2>
+            <p>Welcome back! Enter your account email and password to continue.</p>
+            <form class="appointment-form" id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                    <label for="showPassword" class="show-password">
+                        <input type="checkbox" id="showPassword"> Show password
+                    </label>
+                </div>
+                <div style="display:flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+                    <button type="submit" class="btn">Log in</button>
+                    <a href="forgot-password.html" style="font-size:14px; color:#e53935; text-decoration:none;">Forgot password?</a>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <a href="#" class="logo">ZERØ<span class="highlight">STUDIO</span></a>
+                    <p>Where zero means limitless potential. A space to learn, create, and express through dance.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>STUDIO</h4>
+                    <ul>
+                        <li><a href="aboutus.html">About Us</a></li>
+                        <li><a href="coachespage.html">Instructors</a></li>
+                        <li><a href="#">Facilities</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>CLASSES</h4>
+                    <ul>
+                        <li><a href="schedule.html">Schedule</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Workshops</a></li>
+                        <li><a href="#">Private Lessons</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>LEGAL</h4>
+                    <ul>
+                        <li><a href="#">Terms</a></li>
+                        <li><a href="#">Privacy</a></li>
+                        <li><a href="#">Waiver</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 ZERØ Studio. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Terms</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    
+    <script src="firebase-config.js"></script>
+    <script src="account-manager.js"></script>
+    <script src="sidebar.js"></script>
+    <script src="scroll-animations.js"></script>
+    <script src="login.js"></script>
+    
+    <!-- Initialize Firebase when page loads -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.initializeFirebase) {
+                window.initializeFirebase();
+            }
+        });
+    </script>
+</body>
+</html>
+
+
